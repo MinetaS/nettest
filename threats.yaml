@@ -62,7 +62,7 @@ training_binpacks: &training_binpacks
 
 model_config: &model_config
   features: Full_Threats+PP_3Wide+K32H3^
-  l1: 1024
+  l1: 1536
   l2: 32
   ls-keys: "piececount:queen:pawnhalf:manyoffi"
   ls-factors: "piececount+queen:pawnhalf:manyoffi"
@@ -108,7 +108,9 @@ common_run_options: &common_run_options
   in-scaling: 295.6539508488627
   out-scaling: 228
   in-offset: 285.2706341467852
-  out-offset: 366
+  out-offset: 289.1258344152218
+  ft-l0-a: 88.722839111672997
+  ft-l0-weight: 0.000001
   one-cycle-warmup-pct: 0.05
   one-cycle-final-div: "1e3"
   lambda-cycle-jitter: true
@@ -128,17 +130,17 @@ common_run_options: &common_run_options
   decided-accept: 0.3
 
 trainer: &trainer
-  owner: official-stockfish
-  sha: 3f95157e4f2009dcb49facdbcc9e5945142f685e
+  owner: <local>
+  sha: 69efcbbb949f3217361f11890083e8d60328032d
 
 reference_code: &reference_code
-  owner: official-stockfish
-  sha: 7a41728ab05c68e2d3028813ed0d5e2c027fa9d6
+  owner: <local>
+  sha: cc5e425ce9a2ef7b19b7a57d5394b4f5779c5a72
   target: profile-build
 
 testing_code: &testing_code
-  owner: official-stockfish
-  sha: 7a41728ab05c68e2d3028813ed0d5e2c027fa9d6
+  owner: <local>
+  sha: f921f2a8932a8f5229eaa055ca2f286bf7e602fb
   target: profile-build
 
 # --- Grouped Structure Anchors for Redundancy Reduction ---
@@ -181,7 +183,7 @@ testing:
 
   reference:
     code: *reference_code
-  steps: last
+  steps: last_0
   testing:
     code: *testing_code
 
